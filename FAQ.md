@@ -190,6 +190,21 @@ The MSM code is available at:
 For compiled MSM binaries see:
 [https://github.com/ecr05/MSM_HOCR/releases](https://github.com/ecr05/MSM_HOCR/releases).
 
+## 12. 
+MultiModal Surface Matching（MSM）の状況はどうですか？
+
+現在のHCP Pipelineスクリプトでは、MSMを使用して表面をテンプレート空間に位置合わせ (align) させています。具体的には、改良された2018年版（[Robinson et al., <i>Neuroimage</i>, 2018][RobinsonEtAl2018]）を使用しており、これは（[Robinson et al., <i>Neuroimage</i>, 2014][RobinsonEtAl2014]）に基づいて構築されています。MSMは、従来のFreeSurferベースの位置合わせ (align) に比べて、表面の歪みが大幅に少なく、被験者間での皮質領域の位置合わせが改善されるという利点があります。
+
+構造画像の前処理におけるPostFreeSurferでは、皮質の折り畳みのみに基づく位置合わせ(registration)（MSMSulc）が使用されます。
+
+機能画像の前処理およびICA+FIX処理の後、MSMAllパイプラインでは、皮質の折り畳みに加えて、ミエリンマップおよび休息状態機能情報（MSMAll）を用いたre-registrationが行われます。
+
+MSMのコードは以下で利用可能です：
+[https://github.com/ecr05/MSM_HOCR](https://github.com/ecr05/MSM_HOCR).
+コンパイルされたMSMバイナリについては、以下を参照してください：
+[https://github.com/ecr05/MSM_HOCR/releases](https://github.com/ecr05/MSM_HOCR/releases).
+
+
 ## 13. What is next for the HCP Pipelines?
 
 The HCP Pipelines provide a framework for substantially improved spatial localization
