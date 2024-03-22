@@ -11,6 +11,9 @@ This resulted in the development of the CIFTI Grayordinates standard space, whic
 brings the advantages of surface-based cortical analyses into a whole-brain analysis
 framework.
 
+## 1. HCPパイプラインはなぜ生成されたのですか？
+HCPパイプラインは、MRIデータの前処理の空間的な精度を向上させるための努力の結晶です。HCPコンソーシアムとHCPユーザーが4つのモダリティ（構造MRI、安静時fMRI、タスクfMRI、拡散MRI）それぞれで取得された高品質なHCPデータを十分に活用できるようにすることが目的です。もう一つの主な目的は、被験者間および研究間の空間的な比較の精度（そしてそれによる妥当性）を向上させることでした。これは、CIFTI Grayordinates標準空間の開発につながりました。これにより、脳表ベースの皮質解析の利点を全脳解析の枠組みに持ち込むことができます。
+
 ## 2. What are CIFTI files and the Grayordinates standard space?
 
 An overarching purpose of CIFTI files is to allow spatial models of MRI data to
@@ -25,6 +28,10 @@ spacing between surface vertices and 2mm isotropic voxels). Besides allowing for
 more precise analyses of brain MRI data, the grayordinates space markedly reduces
 the data storage, computational, and memory requirements for high spatial and
 temporal resolution data, by only storing the minimum data of interest.
+
+## 2. CIFTIファイルとGrayordinates標準空間とは何ですか？
+
+CIFTIファイルの包括的な目的は、MRIデータの空間モデルを脳の解剖学的構造により適合させることです。シート状の大脳皮質は表面メッシュとしてモデリングする方が適しており、球状の皮質下核は体積をもつ領域としてモデリングする方が適しています[Glasser et al., 2013](http://www.ncbi.nlm.nih.gov/pubmed/23668970)。(小脳皮質もシート状ですが、残念ながら個々の被験者で正確に区分けすることはまだできないため、体積をもつ領域として含まれています。)　皮質のサーフェスの頂点と皮質下のボクセルの両方を含む空間からgrayordinatesが構成されます。HCPは、91,282のgrayordinatesからなる2mmの標準空間を使用しています（頂点間距離が2mmと1辺2mmの等方性ボクセル）。精密な脳MRIデータの解析を可能にするだけでなく、grayordinates空間は、最小限のデータを保存することで、空間分解能および時間分解能が高いデータのデータ容量、計算、およびメモリ要件を著しく削減することができます。
 
 ## 3. What MRI data do I need to use the HCP Pipelines?
 
