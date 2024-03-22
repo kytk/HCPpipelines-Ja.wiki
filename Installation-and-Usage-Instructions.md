@@ -178,148 +178,101 @@ modify the instructions accordingly if you have extracted the example data
 elsewhere.
 
 -----
-
 <a id="running-the-hcp-pipelines-on-example-data"></a>
-## Running the HCP Pipelines on example data
-
+## サンプルデータを用いたHCPパイプラインの実行
 
 <a id="structural-preprocessing"></a>
-### Structural preprocessing
+### 構造画像の前処理
 
+構造的前処理は3つの部分に分けられます（Pre-FreeSurfer処理、FreeSurfer処理、およびPost-FreeSurfer処理）。
+これら3つのステップは指定された順序で実行されるべきであり、これら3つの各部分は個別の `bash` スクリプトとして実装されています。
 
-Structural preprocessing is subdivided into 3 parts (Pre-FreeSurfer processing,
-FreeSurfer processing, and Post-FreeSurfer processing).  These 3 steps should
-be executed in the order specified, and each of these 3 parts is implemented
-as a separate `bash` script.
+#### Pre-FreeSurfer の処理
 
-#### Pre-FreeSurfer processing
-
-In the `${HCPPIPEDIR}/Examples/Scripts` directory, you will find
-a shell script for running a batch of subject data through the
-Pre-FreeSurfer part of structural preprocessing. This shell script is
-named: `PreFreeSurferPipelineBatch.sh`. You should review and possibly
-edit that script file to run the example data through the
-Pre-FreeSurfer processing.
+ `${HCPPIPEDIR}/Examples/Scripts` ディレクトリには、一連の被験者データに対して、構造画像の前処理のうち、Pre-FreeSurferの部分を実行するためのシェルスクリプトがあります。このシェルスクリプトは `PreFreeSurferPipelineBatch.sh` と名付けられています。このスクリプトファイルを確認し、必要に応じて編集して、サンプルデータに対して Pre-FreeSurfer処理を実行する必要があります。
 
 *StudyFolder*
 
-The setting of the `StudyFolder` variable near the top of this script
-should be verified or edited.  This variable should contain the path to a
-directory that will contain data for all subjects in subdirectories named
-for each of the subject IDs.
+このスクリプトの上の方にある `StudyFolder` 変数の設定を確認または編集する必要があります。この変数には、各被験者IDにちなんで名付けられたサブディレクトリ内にすべての被験者のデータを含むディレクトリへのパスが含まれるべきです。
 
-As distributed, this variable is set with the assumption that you have
-extracted the sample data into a directory named `projects/Pipelines_ExampleData`
-within your login or "home" directory.
+配布されている状態では、この変数はサンプルデータをログインまたはホームディレクトリ内の `projects/Pipelines_ExampleData` という名前のディレクトリに展開したという前提で設定されています。
 
-       StudyFolder="${HOME}/projects/Pipelines_ExampleData"
+```
+        StudyFolder="${HOME}/projects/Pipelines_ExampleData"
+```
 
-You should either verify that your example data is extracted to that
-location or modify the variable setting accordingly.
+サンプルデータがその場所に展開されていることを確認するか、または変数設定をそれに応じて変更する必要があります。
 
 *Subjlist*
 
-The setting of the `Subjlist` variable, which comes immediately
-after the setting of the `StudyFolder` variable, should also be
-verified or edited.  This variable should contain a space delimited
-list of the subject IDs for which you want the Pre-FreeSurfer processing
-to run.
+`StudyFolder` 変数の設定の直後に来る `Subjlist` 変数の設定も確認または編集する必要があります。この変数には、Pre-FreeSurfer処理を実行したい被験者IDをスペースで区切ったものを指定します。
 
-As distributed, this variable is set showing the syntax for running the script on two subjects in a space delimited list "100307 100610". Under the assumption that you will
-run the processing only for the single example subject which has a
-subject ID of `100307`, as provided in the example data, you need to change this variable to list only that subject: 
+配布されている状態では、この変数はスペースで区切られたリスト "100307 100610" に対してスクリプトを実行するための構文を示して設定されています。サンプルデータで提供されている通り、被験者ID `100307` の単一の例示被験者のみに対して処理を実行するという前提の下で、この変数をその被験者のみを指定するように変更する必要があります：
 
-       Subjlist="100307"
+```
+        Subjlist="100307"
+```
 
-Using this value in conjunction with the value of the `StudyFolder` variable,
-the script will look for a directory named `100307` within the directory
-`${HOME}/projects/Pipelines_ExampleData`.  This is where it will expect to
-find the data it is to process.
+この値を `StudyFolder` 変数の値と組み合わせて使用すると、スクリプトは`${HOME}/projects/Pipelines_ExampleData`ディレクトリ内に `100307` という名前のディレクトリを探します。これは、処理すべきデータを見つけることを期待する場所です。
 
-You should either verify that your example data is in that location
-or modify the variable setting accordingly.
+自分のサンプルデータがその場所にあることを確認するか、変数設定をそれに応じて変更するべきです。
 
 *EnvironmentScript*
 
-The `EnvironmentScript` variable should contain the path to a
-script that sets up the environment variables that are necessary
-for running the Pipeline scripts.
+`EnvironmentScript` 変数には、パイプラインスクリプトの実行に必要な環境変数を設定するスクリプトへのパスを含めるべきです。
 
-As distributed, this variable is set with the assumption that you
-have installed the HCP Pipelines in the directory
-`${HOME}/projects/Pipelines` (i.e. that your HCP Pipelines directory
-is `${HOME}/projects/Pipelines`) and that you will use the
-example environment setup provided in the
-`Examples/Scripts/SetUpHCPPipeline.sh` script.
+配布されている状態では、この変数は、HCPパイプラインを `${HOME}/projects/Pipelines` ディレクトリにインストールしたという前提で設定されています（つまり、あなたのHCPパイプラインディレクトリは `${HOME}/projects/Pipelines` です）そして、 `Examples/Scripts/SetUpHCPPipeline.sh` スクリプトで提供されている環境設定を使用すると仮定しています。
 
-You may need to update the setting of the `EnvironmentScript`
-variable to reflect where you have installed the HCP Pipelines.
+HCPパイプラインをインストールした場所を反映するように、 `EnvironmentScript` 変数の設定を更新する必要があるかもしれません。
 
 *QUEUE*
 
-The `QUEUE` variable should be set to the processing queue to be used if submitting to a job scheduler. The queue names available to you will depend on your cluster configuration and you may need to consult with your cluster admin to choose the appropriate queue. 
+`QUEUE` 変数は、(SGEなどの)ジョブスケジューラに送信する場合に使用する処理キューに設定されるべきです。使用可能なキュー名は、クラスタの構成に依存し、適切なキューを選択するためにクラスタ管理者に相談する必要があるかもしれません。
 
-As distributed, the script sets the variable to `QUEUE=""`, no job scheduler queue therefore run local. If you have a scheduler queue uncomment and modify the line `QUEUE= "hcp-priority.q"` to your queue name.
- 
+配布されているスクリプトでは、この変数は `QUEUE=""` と設定されており、ジョブスケジューラキューは使用せずにローカルで実行されます。スケジューラキューがある場合は、 `QUEUE= "hcp-priority.q"` の行のコメントを外してキュー名に変更してください。 
+
 *GradientDistortionCoeffs*
 
-Further down in the script, the `GradientDistortionCoeffs` variable
-is set.  This variable should be set to contain either the path to
-the gradient coefficients file to be used for gradient distortion
-correction or the value `NONE` to skip over the gradient distortion
-correction step.
+スクリプトのさらに下の方に、 `GradientDistortionCoeffs` 変数が設定されています。この変数は、gradient歪み修正に使用するgradient係数ファイルへのパス、またはgradient歪み修正ステップをスキップするための値 `NONE` を含むように設定する必要があります。
 
-As distributed, the script sets the variable to skip the gradient
-distortion correction step.
+配布されているスクリプトでは、この変数はgradient歪み修正ステップをスキップするように設定されています。
 
-You will need to update the setting of this variable (and comment out the current setting) if you have
-a gradient coefficients file to use and want to perform the
-gradient distortion correction
+gradient係数ファイルを使用してgradient歪み修正を行いたい場合は、この変数の設定を更新する必要があります（現在の設定をコメントアウトしてください）。
 
-*`HCPPIPEDIR` and the `SetUpHCPPipeline.sh` script*
+*`HCPPIPEDIR` と `SetUpHCPPipeline.sh` スクリプト*
 
-The script file referenced by the `EnvironmentScript` variable
-in the `PreFreeSurferPipelineBatch.sh` file (by default the
-`SetUpHCPPipeline.sh` file in the Examples\Scripts folder)
-does nothing but establish values for all the environment
-variables that will be needed by various pipeline scripts.
+`PreFreeSurferPipelineBatch.sh` ファイル内の `EnvironmentScript` 変数によって参照されるスクリプトファイル（デフォルトではExamples\Scriptsフォルダ内の `SetUpHCPPipeline.sh` ファイル）は、さまざまなパイプラインスクリプトで必要とされるすべての環境変数の値を設定する以外は何もしません。
 
-Many of the environment variables set in the `SetUpHCPPipeline.sh`
-script are set relative to the `HCPPIPEDIR` environment variable.
+`SetUpHCPPipeline.sh` スクリプトで設定される多くの環境変数は、 `HCPPIPEDIR` 環境変数に対して相対的に設定されます。
 
-As distributed, the setting of the `HCPPIPEDIR` environment
-variable is blank. Modify this to `export HCPPIPEDIR=${HOME}/projects/Pipelines`or whatever directory you have installed the HCP Pipelines.
+配布されている状態では、 `HCPPIPEDIR` 環境変数の設定は空白です。これを `export HCPPIPEDIR=${HOME}/projects/Pipelines` またはHCP Pipelineをインストールした任意のディレクトリに変更してください。
 
-As distributed, the `SetUpHCPPipeline.sh` script assumes
-that you have:
+配布されている状態では、 `SetUpHCPPipeline.sh` スクリプトは以下を前提としています：
 
-* properly installed FSL
-* set the FSLDIR environment variable
-* sourced the FSL configuration script
-* properly installed FreeSurfer
-* set the FREESURFER_HOME environment variable
-* sourced the FreeSurfer setup script
+* FSLが正しくインストールされている
+* FSLDIR環境変数が設定されている
+* FSL構成スクリプトが source されている
+* FreeSurferが正しくインストールされている
+* FREESURFER_HOME環境変数が設定されている
+* FreeSurferセットアップスクリプトが source されている
 
-Example statements for setting FSLDIR, sourcing the
-FSL configuration script, setting FREESURFER_HOME,
-and sourcing the FreeSurfer setup script are provided
-but commented out in the `SetUpHCPPipeline.sh` script
-prior to setting `HCPPIPEDIR`.
+FSLDIRの設定、FSL構成スクリプトの source、FREESURFER_HOMEの設定、およびFreeSurferセットアップスクリプトの source のためのサンプルは `SetUpHCPPipeline.sh` スクリプト内で提供されていますが、 `HCPPIPEDIR` の設定前にコメントアウトされています。
 
-*`MSMBINDIR` in the `SetUpHCPPipeline.sh` script*
+* `SetUpHCPPipeline.sh` スクリプト内の `MSMBINDIR` *
 
-The `MSMBINDIR` variable must provide the path to the directory
-in which to find the [MSM_HOCR v3.0/(github v1.0)](https://github.com/ecr05/MSM_HOCR/releases) multi-modal surface matching algorithm used in MSMSulc and MSMAll. As
-distributed, the `MSMBINDIR` is set with the assumption that
-the necessary `MSM` binary is installed in the
-`${HOME}/pipeline_tools/MSM` directory.
+`MSMBINDIR` 変数は、MSMSulcおよびMSMAllで使用される多モーダル表面一致アルゴリズム[MSM_HOCR v3.0/(github v1.0)](https://github.com/ecr05/MSM_HOCR/releases)のパスを指定する必要があります。
+配布されている状態では、必要な `MSM` バイナリが `${HOME}/pipeline_tools/MSM` ディレクトリにインストールされているという前提で`MSMBINDIR`が設定されています。
 
-It is very likely that you will need to change the value of the
-`MSMBINDIR` environment variable to indicate the location of your
-installed version of `MSM`.
+`MSM` がどこにインストールされているかを示すために、 `MSMBINDIR` 環境変数の値を変更しなければいけない可能性が高いでしょう。
 
-*`MATLAB_COMPILER_RUNTIME` in the `SetUpHCPPipeline.sh` script*
+* `SetUpHCPPipeline.sh` スクリプト内の `MATLAB_COMPILER_RUNTIME` *
+
 If compiled MATLAB is to be used for any of the pipelines that use MATLAB (ICA+FIX) the `MATLAB_COMPILER_RUNTIME` variable must provide the path to the directory in which to find 'R2017b/v93' MCR, which is the version of the MCR used to compile the MATLAB functions specific to the HCPpipelines. If interpreted MATLAB will be used, the setting of this variable can be incorrect because compiled MATLAB will not be used.  
+
+MATLABを使用するパイプライン（ICA+FIX）でコンパイルされたMATLABを使用する場合、　`MATLAB_COMPILER_RUNTIME` 変数で、HCPパイプライン用にMATLAB関数をコンパイルするのに使用されたMCRのバージョンである 'R2017b/v93' MCRへのパスを指定する必要があります。通常のMATLABを使用する場合、この変数の設定は間違っていても問題ありません。コンパイルされたMATLABは使用されないからです。
+
+-----
+
 
 *`FSL_FIXDIR` in the `SetUpHCPPipeline.sh` script*
 
