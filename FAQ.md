@@ -64,6 +64,19 @@ CIFTIファイルの包括的な目的は、MRIデータの空間モデルを脳
     Siemens considers the custom 3T scanner used for the Human Connectome Project to be the
     "Connectom" scanner.
 
+## 3. HCPパイプラインを使用するために必要なMRIデータは何ですか？
+
+* 構造解析のためには、高解像度（1mm以下）の3DT1強調画像と、高解像度（1mm以下）の3DT2強調画像または高解像度（1mm以下）の3DFLAIR画像が必要です。可能であれば1mmより高解像度が推奨されます（例：0.8mm以下）。T1強調画像にはFatSatが推奨されます。スキャナーに搭載されている信号値補正（例えばSiemens PreScan Normalizeのようなもの）は、T1wとT2wの画像の両方でオンにするか、または両方でオフである必要があります。
+
+* 機能解析のためには、fMRI時系列データ（スキャンがマルチバンドの場合、シングルバンド参照スキャンを保存することを強く推奨します）と、標準のgradient echo フィールドマップ（magnitude と phase difference）または spin echo フィールドマップ（同じ幾何学的および撮像パラメータを持つ2つの位相エンコーディング方向が反対のスピンエコー）のいずれかが必要です。高空間（2.5mm以下）および時間（TR 1s以下）解像度のfMRIデータが推奨されます。
+
+* 拡散解析のためには、位相エンコーディング方向が反転した拡散データが必要です。高空間解像度（1.5mm以下）および印加軸が大きな（120方向以上）拡散データが推奨され、1500以上のb値を含む複数のシェルが推奨されます。
+
+* 機能的および拡散前処理には、構造前処理に必要なスキャンも必要です。
+
+    * Siemens HCP 3T Connectomスキャナーについては、32チャンネルのヘッドコイルとより高い最大勾配強度が非常に役立つことがわかりました。
+    * スキャナー自体を指してConnectomを使用することは、誤植ではありません。Siemensは、Human Connectome Project用に使用されるカスタム3Tスキャナーを"Connectom"スキャナーと考えています。
+
 ## 4. Why are field maps required?
 
 Because the HCP pipelines aim to improve spatial accuracy and localization,
