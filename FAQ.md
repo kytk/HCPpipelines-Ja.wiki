@@ -74,7 +74,8 @@ CIFTIファイルの包括的な目的は、MRIデータの空間モデルを脳
 
 * 機能的および拡散前処理には、構造前処理に必要なスキャンも必要です。
 
-    * Siemens HCP 3T Connectomスキャナーについては、32チャンネルのヘッドコイルとより高い最大勾配強度が非常に役立つことがわかりました。
+* Siemens HCP 3T Connectomスキャナーについては、32チャンネルのヘッドコイルと、より高い最大勾配強度が非常に役立つことがわかりました。
+
     * スキャナー自体を指してConnectomを使用することは、誤植ではありません。Siemensは、Human Connectome Project用に使用されるカスタム3Tスキャナーを"Connectom"スキャナーと考えています。
 
 ## 4. Why are field maps required?
@@ -84,11 +85,19 @@ any distortions present in the images need to be corrected. Accurate
 registration of EPI fMRI or diffusion data to the structural scans requires
 correction for geometric distortion in the EPI scans.
 
+## 4. フィールドマップはなぜ必要なのですか？
+
+HCPパイプラインは空間精度と局所化を改善することを目指しているため、画像内に存在するあらゆる歪みを修正する必要があります。EPI fMRIや拡散データを構造スキャンに正確に位置合わせするには、EPIスキャンにおける幾何学的歪みの修正が必要です。
+
 ## 5. What if I don't have a field map in my previously acquired data?
 
 It may be possible to attain much of the distortion correction using a group
 average field map (e.g., from a different set of subjects), and this capability
 may become available in a future pipelines release.
+
+## 5. 以前に取得したデータにフィールドマップがない場合はどうなりますか？
+
+例えば異なる被験者セットからのグループ平均フィールドマップを生成し、歪み修正の多くを達成することが可能かもしれません。この機能は将来のパイプラインリリースで利用可能になるかもしれません。
 
 ## 6. Why is a 3D T2w or 3D FLAIR required?
 
@@ -99,6 +108,11 @@ if lesion segmentation is more important, a user may prefer a FLAIR. Myelin
 maps are quite helpful for localizing some cortical areas, even on an
 individual subject basis.  (Glasser & Van Essen, J Neuroscience, 2011;
 Van Essen & Glasser, Neuroimage, 2013).
+
+## 6. 3D T2wまたは3D FLAIRが必要な理由は何ですか？
+
+これらの画像は、バイアスフィールド補正、FreeSurferによって生成された脳表の改善、および皮質ミエリンマップの生成に使用されます。ミエリンマップが重要である場合、FLAIRよりもT2wスキャンが好まれますが、病変のセグメンテーションがより重要である場合、ユーザーはFLAIRを好むかもしれません。ミエリンマップは、個々の被験者に基づいても、いくつかの皮質領域を局在化するのに非常に役立ちます。（Glasser & Van Essen, J Neuroscience, 2011; Van Essen & Glasser, Neuroimage, 2013）。
+
 
 ## 7. Can I use the HCP Pipelines to reprocess the HCP data?
 
