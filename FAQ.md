@@ -1,68 +1,15 @@
+オリジナルは [こちら](https://github.com/Washington-University/HCPpipelines/wiki/FAQ) にあります。
+
 # HCP Pipelines Frequently Asked Questions
-
-## 1. Why were the HCP Pipelines generated?
-
-The HCP Pipelines reflect a concerted effort to improve the spatial accuracy of MRI
-data preprocessing so that the HCP Consortium and HCP Users can take full advantage
-of the high quality HCP data acquired for each of four modalities (structural MRI,
-resting-state fMRI, task-fMRI, and diffusion MRI). Another major goal was to improve
-the accuracy (and thereby validity) of cross-subject and cross-study spatial comparisons.
-This resulted in the development of the CIFTI Grayordinates standard space, which
-brings the advantages of surface-based cortical analyses into a whole-brain analysis
-framework.
 
 ## 1. HCPパイプラインはなぜ生成されたのですか？
 HCPパイプラインは、MRIデータの前処理の空間的な精度を向上させるための努力の結晶です。HCPコンソーシアムとHCPユーザーが4つのモダリティ（構造MRI、安静時fMRI、タスクfMRI、拡散MRI）それぞれで取得された高品質なHCPデータを十分に活用できるようにすることが目的です。もう一つの主な目的は、被験者間および研究間の空間的な比較の精度（そしてそれによる妥当性）を向上させることでした。これは、CIFTI Grayordinates標準空間の開発につながりました。これにより、脳表ベースの皮質解析の利点を全脳解析の枠組みに持ち込むことができます。
 
-## 2. What are CIFTI files and the Grayordinates standard space?
-
-An overarching purpose of CIFTI files is to allow spatial models of MRI data to
-better match the anatomical structures of the brain. The sheet-like cerebral cortex
-is better modeled as a surface mesh, whereas the globular subcortical nuclei are
-better modeled as volume parcels [Glasser et al., 2013](http://www.ncbi.nlm.nih.gov/pubmed/23668970).
-(Cerebellar cortex is also a sheet, but unfortunately cannot yet be accurately segmented in
-individual subjects, so it is included as a volume parcel.) A space containing
-both cortical surface vertices and subcortical volume voxels is made up of grayordinates.
-The HCP uses a 2mm standard space made up of 91,282 grayordinates (2mm average
-spacing between surface vertices and 2mm isotropic voxels). Besides allowing for
-more precise analyses of brain MRI data, the grayordinates space markedly reduces
-the data storage, computational, and memory requirements for high spatial and
-temporal resolution data, by only storing the minimum data of interest.
 
 ## 2. CIFTIファイルとGrayordinates標準空間とは何ですか？
 
 CIFTIファイルの包括的な目的は、MRIデータの空間モデルを脳の解剖学的構造により適合させることです。シート状の大脳皮質は表面メッシュとしてモデリングする方が適しており、球状の皮質下核は体積をもつ領域としてモデリングする方が適しています[Glasser et al., 2013](http://www.ncbi.nlm.nih.gov/pubmed/23668970)。(小脳皮質もシート状ですが、残念ながら個々の被験者で正確に区分けすることはまだできないため、体積をもつ領域として含まれています。)　皮質のサーフェスの頂点と皮質下のボクセルの両方を含む空間からgrayordinatesが構成されます。HCPは、91,282のgrayordinatesからなる2mmの標準空間を使用しています（頂点間距離が2mmと1辺2mmの等方性ボクセル）。精密な脳MRIデータの解析を可能にするだけでなく、grayordinates空間は、最小限のデータを保存することで、空間分解能および時間分解能が高いデータのデータ容量、計算、およびメモリ要件を著しく削減することができます。
 
-## 3. What MRI data do I need to use the HCP Pipelines?
-
-* For structural analysis, one needs a high-resolution 3D (<=1mm) T1w image
-  and either a high-resolution 3D (<=1mm) T2w image or a high-resolution 3D
-  (<=1mm) FLAIR image. Higher than 1mm resolution is recommended if possible
-  (e.g. <=0.8mm). FatSat is recommended for the T1w image. Scanner-based
-  intensity normalizations (like Siemens PreScan Normalize) must be either
-  on for both T1w and T2w images or off for both.
-
-* For functional analysis, one needs an fMRI timeseries (if the scans are
-  multi-band, it is highly recommended to save the single-band reference scan)
-  and either a standard gradient echo field map (magnitude and phase difference)
-  or a spin echo field map (two phase encoding direction reversed spin echo
-  volumes with the same geometrical and echo spacing parameters as the fMRI
-  timeseries). High spatial (<=2.5mm) and temporal (TR<=1s) resolution fMRI
-  data is recommended.
-
-* For diffusion analysis, one needs phase encoding direction reversed diffusion
-  data. High spatial (<=1.5mm) and angular (>=120 directions) resolution diffusion
-  data is recommended with multiple shells that include a higher bvalue (>=1500).
-
-* Functional and diffusion preprocessing also require the scans needed for
-  structural preprocessing.
-
-* For the Siemens HCP 3T Connectom scanner, we found the 32-channel head coil and 
-  higher maximum gradient strength to be very helpful.
- 
-  * The use of Connectom when referring to the scanner itself is not a typographical error.
-    Siemens considers the custom 3T scanner used for the Human Connectome Project to be the
-    "Connectom" scanner.
 
 ## 3. HCPパイプラインを使用するために必要なMRIデータは何ですか？
 
@@ -78,36 +25,16 @@ CIFTIファイルの包括的な目的は、MRIデータの空間モデルを脳
 
     * スキャナー自体を指してConnectomを使用することは、誤植ではありません。Siemensは、Human Connectome Project用に使用されるカスタム3Tスキャナーを"Connectom"スキャナーと考えています。
 
-## 4. Why are field maps required?
-
-Because the HCP pipelines aim to improve spatial accuracy and localization,
-any distortions present in the images need to be corrected. Accurate
-registration of EPI fMRI or diffusion data to the structural scans requires
-correction for geometric distortion in the EPI scans.
 
 ## 4. フィールドマップはなぜ必要なのですか？
 
 HCPパイプラインは空間精度と局所化を改善することを目指しているため、画像内に存在するあらゆる歪みを修正する必要があります。EPI fMRIや拡散データを構造スキャンに正確に位置合わせするには、EPIスキャンにおける幾何学的歪みの修正が必要です。
 
-## 5. What if I don't have a field map in my previously acquired data?
-
-It may be possible to attain much of the distortion correction using a group
-average field map (e.g., from a different set of subjects), and this capability
-may become available in a future pipelines release.
 
 ## 5. 以前に取得したデータにフィールドマップがない場合はどうなりますか？
 
 例えば異なる被験者セットからのグループ平均フィールドマップを生成し、歪み修正の多くを達成することが可能かもしれません。この機能は将来のパイプラインリリースで利用可能になるかもしれません。
 
-## 6. Why is a 3D T2w or 3D FLAIR required?
-
-These images are used for bias field correction, improvements in
-FreeSurfer-generated pial surfaces, and generation of cortical myelin maps.
-If myelin maps are important, a T2w scan is preferred over a FLAIR, whereas
-if lesion segmentation is more important, a user may prefer a FLAIR. Myelin
-maps are quite helpful for localizing some cortical areas, even on an
-individual subject basis.  (Glasser & Van Essen, J Neuroscience, 2011;
-Van Essen & Glasser, Neuroimage, 2013).
 
 ## 6. 3D T2wまたは3D FLAIRが必要な理由は何ですか？
 
@@ -171,27 +98,8 @@ Then fMRI or diffusion data can be acquired on the 7T scanner. Gradient distorti
 is required if combining 3T and 7T data. Additionally, there may be further pipeline
 modifications directed at combining 3T and 7T data in the same subjects.
 
-## 12. What is the status of MultiModal Surface Matching (MSM)?
 
-The current release of the HCP Pipeline Scripts aligns surfaces to template spaces
-using MSM; specifically the refined 2018 version ([Robinson et al., <i>Neuroimage</i>, 2018][RobinsonEtAl2018]),
-which builds upon ([Robinson et al., <i>Neuroimage</i>, 2014][RobinsonEtAl2014]).
-MSM offers improvements over standard FreeSurfer-based alignment in that there is
-substantially less surface distortion and improved alignment of cortical areas
-across subjects.
-
-The PostFreeSurfer phase of Structural Preprocessing uses cortical folding only-based registration (MSMSulc).
-
-Subsequent to Functional Preprocessing and ICA+FIX processing, re-registration is performed in the MSMAll
-pipeline using cortical folding along with myelin map and resting state functional information (MSMAll).
-
-The MSM code is available at:
-[https://github.com/ecr05/MSM_HOCR](https://github.com/ecr05/MSM_HOCR).
-For compiled MSM binaries see:
-[https://github.com/ecr05/MSM_HOCR/releases](https://github.com/ecr05/MSM_HOCR/releases).
-
-## 12. 
-MultiModal Surface Matching（MSM）の状況はどうですか？
+## 12. MultiModal Surface Matching（MSM）の状況はどうですか？
 
 現在のHCP Pipelineスクリプトでは、MSMを使用して表面をテンプレート空間に位置合わせ (align) させています。具体的には、改良された2018年版（[Robinson et al., <i>Neuroimage</i>, 2018][RobinsonEtAl2018]）を使用しており、これは（[Robinson et al., <i>Neuroimage</i>, 2014][RobinsonEtAl2014]）に基づいて構築されています。MSMは、従来のFreeSurferベースの位置合わせ (align) に比べて、表面の歪みが大幅に少なく、被験者間での皮質領域の位置合わせが改善されるという利点があります。
 
